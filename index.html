@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cleveland Comes Together</title>
+<meta name="description" content="How a community foundation works: generosity from across Greater Cleveland comes together, grows over time, and returns to neighborhoods as grants.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "3d-tiles-renderer": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.4/build/index.three.js",
+    "3d-tiles-renderer/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.4/build/index.plugins.js",
+    "3d-tiles-renderer/core/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.4/build/index.core-plugins.js"
+  }
+}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+<symbol id="i-give" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-fund" viewBox="0 0 24 24"><path d="M12 2.5v19M17 6H9.75a3.25 3.25 0 0 0 0 6.5h4.5a3.25 3.25 0 0 1 0 6.5H6.5"/></symbol>
+<symbol id="i-member" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+</svg>
+
+<header class="topnav is-over-hero" id="nav">
+  <a href="#story" aria-label="Cleveland Foundation, back to the start"><span class="brand-logo logo-dark" aria-hidden="true"></span><span class="brand-logo mono white logo-light" aria-hidden="true"></span></a>
+  <div class="topnav-actions">
+    <a class="btn btn-sm topnav-give" href="#join">Give Now</a>
+    <a class="btn btn-sm topnav-login" href="#join">Log in</a>
+  </div>
+</header>
+
+<main>
+<section id="story" aria-label="How a community foundation works, in four steps">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <!-- Overlays: dark green wash so the words read, then a light wash once the grants go out -->
+    <div class="wash wash-dark" id="washDark" aria-hidden="true"></div>
+    <div class="wash wash-light" id="washLight" aria-hidden="true"></div>
+    <div id="tags" aria-hidden="true"></div>
+    <div class="loadchip" id="loadchip" role="status"><span class="caps">Loading the city</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+
+    <div class="cap on" data-i="0">
+      <div class="prog"><span class="caps">Step 1 of 4</span><span class="bars"></span></div>
+      <h2>Cleveland <span>comes together.</span></h2>
+      <p>Neighbors, families and businesses across Greater Cleveland, all part of one community.</p>
+    </div>
+    <div class="cap" data-i="1">
+      <div class="prog"><span class="caps">Step 2 of 4</span><span class="bars"></span></div>
+      <h2>Generosity, big and small, <span>comes together.</span></h2>
+      <p>Gifts of every size, from every neighborhood, flow into one shared community fund.</p>
+    </div>
+    <div class="cap" data-i="2">
+      <div class="prog"><span class="caps">Step 3 of 4</span><span class="bars"></span></div>
+      <h2>Those dollars are invested and <span>grow over time.</span></h2>
+      <p>The fund is invested for the long term, so it can keep giving year after year.</p>
+      <p class="note">Illustrative growth line, not actual investment performance.</p>
+    </div>
+    <div class="cap cap-light" data-i="3">
+      <div class="prog"><span class="caps">Step 4 of 4</span><span class="bars"></span></div>
+      <h2>The returns benefit Cleveland, <span>now and for generations to come.</span></h2>
+      <p>Grants reach neighborhoods across the region, one by one, year after year.</p>
+      <ul class="legend" aria-label="Impact Agenda pillar colors">
+        <li><i style="--c:var(--blue)"></i>Region</li><li><i style="--c:var(--pink)"></i>Neighborhoods</li><li><i style="--c:var(--orange)"></i>Prosperity</li><li><i style="--c:var(--red)"></i>Well-being</li><li><i style="--c:var(--aqua)"></i>New ideas</li>
+      </ul>
+      <p class="note">Grants and neighborhoods shown for illustration.</p>
+    </div>
+    <div class="hint" id="hint"><span class="caps">Scroll</span><i></i></div>
+    <div class="credit" id="credit"></div>
+  </div>
+</section>
+
+<section class="cta" id="join" aria-labelledby="ctaTitle">
+  <div class="cta-in">
+    <div class="t-sub">Join the community</div>
+    <h2 id="ctaTitle">Start your journey today.</h2>
+    <p class="lede">Make Cleveland better, now and for generations to come. Every gift joins one community fund that keeps giving.</p>
+    <div class="btn-row"><a class="btn btn-primary btn-lg" href="#join">Join the community</a><a class="btn btn-secondary btn-lg" href="#story">Watch it again</a></div>
+    <div class="pgrid">
+      <a class="panel" href="#join"><span class="t-sub">You give</span><svg class="ic panel-arrow" aria-hidden="true"><use href="#i-open"/></svg><span class="icon-tile tile-orange"><svg class="ic" aria-hidden="true"><use href="#i-give"/></svg></span>
+        <span class="panel-body"><span class="panel-title">Give any amount</span><span class="panel-desc">Add your gift to a fund that serves the whole community.</span></span><span class="panel-detail">Once or monthly</span></a>
+      <a class="panel" href="#join"><span class="t-sub">Your name on it</span><svg class="ic panel-arrow" aria-hidden="true"><use href="#i-open"/></svg><span class="icon-tile tile-mid"><svg class="ic" aria-hidden="true"><use href="#i-fund"/></svg></span>
+        <span class="panel-body"><span class="panel-title">Start a fund</span><span class="panel-desc">Create a fund in your family’s or company’s name.</span></span><span class="panel-detail">Family · Company · Cause</span></a>
+      <a class="panel" href="#join"><span class="t-sub">Join us</span><svg class="ic panel-arrow" aria-hidden="true"><use href="#i-open"/></svg><span class="icon-tile tile-blue"><svg class="ic" aria-hidden="true"><use href="#i-member"/></svg></span>
+        <span class="panel-body"><span class="panel-title">Stay connected</span><span class="panel-desc">News from your neighborhood, events and the people behind the work.</span></span><span class="panel-detail">Newsletters · Events</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="color-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="site-footer-in">
+    <div>
+      <span class="brand-logo mono white" role="img" aria-label="Cleveland Foundation"></span>
+      <p class="footer-mission">Enhancing the lives of all residents of Greater Cleveland, now and for generations to come.</p>
+      <div class="btn-row"><a class="btn btn-sm btn-on-green" href="#join">Give Now</a><a class="btn btn-sm btn-outline-on-green" href="#join">Giving Portal</a></div>
+    </div>
+    <div class="footer-col"><h3>Contact</h3><address>6601 Euclid Avenue<br>Cleveland, Ohio 44103<br>216.861.3810</address></div>
+    <div class="footer-base"><span id="sources">Satellite imagery: USGS The National Map. Elevation: Terrain Tiles on AWS Open Data (USGS 3DEP, SRTM and others). The growth line, grants and neighborhoods are illustrative, not actual results.</span><span>© Cleveland Foundation 2026</span></div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

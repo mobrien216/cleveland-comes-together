@@ -1,0 +1,59 @@
+# Cleveland Comes Together
+
+A scroll-driven landing page. As visitors scroll, the camera flies over a real 3D satellite view of Cleveland and Cuyahoga County while the story plays out:
+
+1. **Cleveland comes together.** The view starts wide over the county.
+2. **Generosity comes together.** Gifts rise from communities across the county into one shared fund above Public Square.
+3. **Invested to grow.** The camera drops in over downtown and the growth line rises from the fund.
+4. **Grants benefit Cleveland.** Grants go out to 13 neighborhoods, each lighting up in its Impact Agenda pillar color.
+
+**Overlays:** a dark green wash keeps the text readable through steps 1–3. When the grants go out, it lifts to a light, warm wash (a brighter tomorrow), and the caption panel switches to white.
+
+## Map layers (hybrid)
+
+| Layer | What it shows | When | Cost / terms |
+|---|---|---|---|
+| **Public base**: USGS satellite imagery on real elevation (Terrain Tiles, AWS Open Data) | The whole county, the shoreline, rivers and street grid | Always | Free, public data. Credit shown on screen and in the footer |
+| **Google Photorealistic 3D Tiles** | Real 3D building shapes, trees and streets | Only when a key is set in `js/config.js` | Google Maps Platform billing (Map Tiles API). Google's credits must stay visible on screen (the page does this). Tiles stream live and may not be saved or pre-rendered |
+
+Without a key, the page works as-is on the public layer. Close-up shots over downtown look soft without the Google layer. That layer is what adds the real buildings.
+
+## Turning on the photorealistic 3D city
+
+This needs someone with authority over a Google Cloud account and billing (IT and finance). It is not something to set up on a personal account.
+
+1. In Google Cloud Console, create or choose a project with billing on, and enable the **Map Tiles API**.
+2. Create an API key. **Restrict it** to the site's web address (HTTP referrers) and to the Map Tiles API only. Set a daily quota cap.
+3. Put the key in `js/config.js` (`googleMapsKey`).
+4. Check Google's current pricing and the Map Tiles API terms, including the attribution and logo requirements, with whoever owns vendor terms.
+
+The key can be seen in the page source. That is normal for browser map keys, and it is why the restrictions in step 2 matter.
+
+## Run it locally
+
+```powershell
+node serve.mjs
+```
+
+Then open http://localhost:5173. There is no build step. Three.js and the 3D tiles library load from the jsDelivr CDN at pinned versions (see the import map in `index.html`).
+
+## Files
+
+- `index.html`: page markup and copy
+- `css/site.css`: brand tokens, overlays and layout
+- `js/main.js`: map layers, camera path, story animation
+- `js/places.js`: the fund location, gift origins and grant neighborhoods (all illustrative)
+- `js/config.js`: the optional Google key
+- `assets/logo.png`: Cleveland Foundation logo
+
+## Tuning
+
+- **Camera path:** the `K` keyframes in `js/main.js`. Each one sets the scroll position, the point looked at, the distance, the compass heading and the downward tilt.
+- **Overlay timing and strength:** the `ui()` function in `js/main.js` and the `.wash-dark` / `.wash-light` styles in `css/site.css`.
+- **Places:** `js/places.js`.
+
+## Before publishing
+
+- The neighborhoods, gifts and growth line are **illustrative**, and the page says so. Communications should review the copy and disclaimers.
+- If real grant data replaces the illustrative neighborhoods, it should come from approved sources.
+- Add the Paralucent font file at `fonts/paralucent-bold.woff2`. Until then the page falls back to Aptos or the system font.
