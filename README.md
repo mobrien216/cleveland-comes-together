@@ -24,7 +24,7 @@ This needs someone with authority over a Google Cloud account and billing (IT an
 
 1. In Google Cloud Console, create or choose a project with billing on, and enable the **Map Tiles API**.
 2. Create an API key. **Restrict it** to the site's web address (HTTP referrers) and to the Map Tiles API only. Set a daily quota cap.
-3. Put the key in `js/config.js` (`googleMapsKey`).
+3. Add the key. This repository is public, so don't commit it in `js/config.js`. For local testing, copy `js/config.local.example.js` to `js/config.local.js` and paste the key there. That file is git-ignored. For a published site, add the site's address to the key's website restrictions first, then decide with IT how the key gets onto the hosted copy.
 4. Check Google's current pricing and the Map Tiles API terms, including the attribution and logo requirements, with whoever owns vendor terms.
 
 The key can be seen in the page source. That is normal for browser map keys, and it is why the restrictions in step 2 matter.
