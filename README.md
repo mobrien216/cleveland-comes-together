@@ -37,13 +37,30 @@ node serve.mjs
 
 Then open http://localhost:5173. There is no build step. Three.js and the 3D tiles library load from the jsDelivr CDN at pinned versions (see the import map in `index.html`).
 
+## Publish on GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` publishes the site whenever `main` changes. It can also be run by hand from the Actions tab.
+
+One-time setup, in this order:
+
+1. In Google Cloud Console, add the live address to the key's website restrictions, for example `https://mobrien216.github.io/cleveland-comes-together/*`. Keep the localhost entry.
+2. In this repository, go to Settings > Secrets and variables > Actions and add a secret named `GOOGLE_MAPS_KEY` containing the key.
+3. Go to Settings > Pages and set Source to **GitHub Actions**.
+4. Run the workflow (merge to `main`, or Actions > Publish to GitHub Pages > Run workflow).
+
+The workflow writes the key into `js/config.local.js` in the published copy only. Without the secret, the site publishes on the public satellite layer. The published page can still be read in the browser, so the key's restrictions and daily cap stay important.
+
+The page carries a `noindex` tag so search engines leave it out while it is a demo. Remove that line in `index.html` once Communications approves a public launch.
+
 ## Files
 
 - `index.html`: page markup and copy
 - `css/site.css`: brand tokens, overlays and layout
 - `js/main.js`: map layers, camera path, story animation
 - `js/places.js`: the fund location, gift origins and grant neighborhoods (all illustrative)
-- `js/config.js`: the optional Google key
+- `js/config.js`: site settings (the Google key stays empty here)
+- `js/config.local.example.js`: template for the private, git-ignored `js/config.local.js`
+- `.github/workflows/pages.yml`: publishing to GitHub Pages
 - `assets/logo.png`: Cleveland Foundation logo
 
 ## Tuning
